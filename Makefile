@@ -2,6 +2,10 @@
 	mkdir -p .bin
 	GOOS=linux GOARCH=amd64 go build -o .bin/bot-linux cmd/bot/main.go
 
+.PHONY: test
+test:
+	go test ./...
+
 .PHONY: update-data
 update-data:
 	mkdir -p data

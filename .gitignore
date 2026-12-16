@@ -2,3 +2,4 @@ production-config.json
 .data
 .DS_Store
 .bin
+render

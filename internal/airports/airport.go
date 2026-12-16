@@ -20,8 +20,8 @@ type Airport struct {
 }
 
 func CreateAiportFromCsvData(data []string, countries map[string]*Country) (Airport, error) {
-	if len(data) != 18 {
-		return Airport{}, fmt.Errorf("expected 18 data items, got %d", len(data))
+	if len(data) != 19 {
+		return Airport{}, fmt.Errorf("expected 19 data items, got %d", len(data))
 	}
 
 	// 0 id
@@ -36,12 +36,13 @@ func CreateAiportFromCsvData(data []string, countries map[string]*Country) (Airp
 	// 9 iso_region
 	city := data[10]
 	// 11 scheduled_service
-	// 12 gps_code
+	// 12 icao_code
 	iata := strings.ToUpper(data[13])
-	// 14 local_code
-	website_url := data[15]
-	wikipedia_url := data[16]
-	// 17 keywords
+	// 14 gps_code
+	// 15 local_code
+	website_url := data[16]
+	wikipedia_url := data[17]
+	// 18 keywords
 
 	if iata == icao {
 		iata = ""

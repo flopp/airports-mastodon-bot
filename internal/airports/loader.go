@@ -10,15 +10,15 @@ func Load(airports_file, runways_file, countries_file string) (map[string]*Airpo
 
 	airports_data, err := data.ReadCsvFile(airports_file)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	runways_data, err := data.ReadCsvFile(runways_file)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 	countries_data, err := data.ReadCsvFile(countries_file)
 	if err != nil {
-		panic(err)
+		return nil, err
 	}
 
 	countries_by_code := make(map[string]*Country)
