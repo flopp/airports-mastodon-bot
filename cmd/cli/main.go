@@ -107,19 +107,19 @@ func main() {
 		}
 
 		textAirport(airport)
-		if err := drawAirport(airport, tilesAerial, fmt.Sprintf("render/%s-aerial.jpg", airport.ICAO)); err != nil {
+		if err := drawAirport(airport, tilesAerial, fmt.Sprintf(".render/%s-aerial.jpg", airport.ICAO)); err != nil {
 			panic(fmt.Errorf("cannot draw airport '%s': %w", airport.Name, err))
 		}
-		if err := drawAirport(airport, tilesOSM, fmt.Sprintf("render/%s-osm.jpg", airport.ICAO)); err != nil {
+		if err := drawAirport(airport, tilesOSM, fmt.Sprintf(".render/%s-osm.jpg", airport.ICAO)); err != nil {
 			panic(fmt.Errorf("cannot draw airport '%s': %w", airport.Name, err))
 		}
 	} else {
 		for _, airport := range interesting_airports {
 			textAirport(airport)
-			if err := drawAirport(airport, tilesAerial, fmt.Sprintf("render/%s-aerial.jpg", airport.ICAO)); err != nil {
+			if err := drawAirport(airport, tilesAerial, fmt.Sprintf(".render/%s-aerial.jpg", airport.ICAO)); err != nil {
 				panic(fmt.Errorf("cannot draw airport '%s': %w", airport.Name, err))
 			}
-			if err := drawAirport(airport, tilesOSM, fmt.Sprintf("render/%s-osm.jpg", airport.ICAO)); err != nil {
+			if err := drawAirport(airport, tilesOSM, fmt.Sprintf(".render/%s-osm.jpg", airport.ICAO)); err != nil {
 				panic(fmt.Errorf("cannot draw airport '%s': %w", airport.Name, err))
 			}
 			fmt.Println()

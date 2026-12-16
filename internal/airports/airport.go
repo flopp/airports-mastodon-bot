@@ -2,6 +2,7 @@ package airports
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -13,6 +14,8 @@ type Airport struct {
 	Country          *Country
 	City             string
 	LatLon           LatLon
+	ElevationFt      float64
+	HasElevation     bool
 	Website          string
 	Wikipedia        string
 	Runways          []*Runway
@@ -58,8 +61,20 @@ func CreateAiportFromCsvData(data []string, countries map[string]*Country) (Airp
 		return Airport{}, fmt.Errorf("failed to parse lat/lon coordinates: %w", err)
 	}
 
+	elevation_ft := 0.0
+	has_elevation := false
+	if data[6] != "" {
+		if v, err := strconv.ParseFloat(data[6], 64); err != nil {
+			return Airport{}, fmt.Errorf("failed to parse elevation '%s': %w", data[6], err)
+		} else {
+			elevation_ft = v
+			has_elevation = true
+		}
+	}
+
 	return Airport{Type: type_, Name: name, ICAO: icao, IATA: iata, Country: country,
-		City: city, LatLon: latlon, Website: website_url, Wikipedia: wikipedia_url,
+		City: city, LatLon: latlon, ElevationFt: elevation_ft, HasElevation: has_elevation,
+		Website: website_url, Wikipedia: wikipedia_url,
 		Runways: nil, ExcessiveRunways: nil}, nil
 }
 

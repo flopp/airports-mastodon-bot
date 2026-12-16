@@ -11,6 +11,8 @@ type Runway struct {
 	Surface     string
 	LengthFt    float64
 	WidthFt     float64
+	LeIdent     string
+	HeIdent     string
 	LeLatLon    LatLon
 	HeLatLon    LatLon
 }
@@ -28,13 +30,13 @@ func CreateRunwayFromCsvData(data []string) (Runway, error) {
 	surface := data[5]
 	// _lighted := data[6]
 	// _closed := data[7]
-	// _le_ident := data[8].replace('"', "")
+	le_ident := strings.ReplaceAll(data[8], "\"", "")
 	s_le_lat := data[9]
 	s_le_lon := data[10]
 	// _le_elevation_ft := data[11]
 	// _le_heading_degT := data[12]
-	// _le_displaced_threshold_ft := data[14]
-	// _he_ident := data[14].replace('"', "")
+	// _le_displaced_threshold_ft := data[13]
+	he_ident := strings.ReplaceAll(data[14], "\"", "")
 	s_he_lat := data[15]
 	s_he_lon := data[16]
 	// _he_elevation_ft := data[17]
@@ -77,5 +79,5 @@ func CreateRunwayFromCsvData(data []string) (Runway, error) {
 		}
 	}
 
-	return Runway{AirportICAO: airport_icao, Surface: surface, LengthFt: length_ft, WidthFt: width_ft, LeLatLon: le_latlon, HeLatLon: he_latlon}, nil
+	return Runway{AirportICAO: airport_icao, Surface: surface, LengthFt: length_ft, WidthFt: width_ft, LeIdent: le_ident, HeIdent: he_ident, LeLatLon: le_latlon, HeLatLon: he_latlon}, nil
 }

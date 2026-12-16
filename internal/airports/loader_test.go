@@ -69,6 +69,9 @@ func TestLoad(t *testing.T) {
 	if airport.Runways[0].AirportICAO != "EDDF" {
 		t.Errorf("Runway[0].AirportICAO = %q, want %q", airport.Runways[0].AirportICAO, "EDDF")
 	}
+	if airport.Runways[0].LeIdent != "07C" || airport.Runways[0].HeIdent != "25C" {
+		t.Errorf("Runway[0] idents = %q/%q, want %q/%q", airport.Runways[0].LeIdent, airport.Runways[0].HeIdent, "07C", "25C")
+	}
 }
 
 func TestLoadUnknownCountryCode(t *testing.T) {

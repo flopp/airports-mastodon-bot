@@ -26,3 +26,8 @@ run-remote-bot:
 .PHONY: run-cli
 run-cli:
 	go run cmd/cli/main.go
+
+.PHONY: run-stats
+run-stats:
+	go run cmd/stats/main.go
+

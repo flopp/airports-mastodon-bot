@@ -57,6 +57,9 @@ func TestCreateAiportFromCsvData(t *testing.T) {
 	if airport.LatLon != (LatLon{50.5, 8.5}) {
 		t.Errorf("LatLon = %v, want %v", airport.LatLon, LatLon{50.5, 8.5})
 	}
+	if !airport.HasElevation || airport.ElevationFt != 300 {
+		t.Errorf("Elevation = %v (has %v), want 300 (has true)", airport.ElevationFt, airport.HasElevation)
+	}
 	if airport.Country != countries["DE"] {
 		t.Errorf("Country = %v, want %v", airport.Country, countries["DE"])
 	}
@@ -115,6 +118,21 @@ func TestCreateAiportFromCsvDataErrors(t *testing.T) {
 		if _, err := CreateAiportFromCsvData(test.data, countries); err == nil {
 			t.Errorf("%s: expected error", test.name)
 		}
+	}
+}
+
+func TestCreateAiportFromCsvDataNoElevation(t *testing.T) {
+	countries := map[string]*Country{"DE": {Code: "DE", Name: "Germany"}}
+
+	data := makeAirportCsvData("EDDF", "FRA", "50.5", "8.5", "DE")
+	data[6] = ""
+
+	airport, err := CreateAiportFromCsvData(data, countries)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if airport.HasElevation {
+		t.Errorf("HasElevation = true, want false for empty elevation_ft")
 	}
 }
 
