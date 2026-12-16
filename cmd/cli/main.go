@@ -26,7 +26,7 @@ type Options struct {
 }
 
 func parseCommandLine() Options {
-	data := flag.String("data", ".data", "data folder")
+	data := flag.String("data", "data", "data folder")
 	airport := flag.String("airport", "", "ICAO code of airport to render")
 
 	flag.Usage = func() {

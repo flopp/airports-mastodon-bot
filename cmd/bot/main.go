@@ -31,7 +31,7 @@ type Options struct {
 }
 
 func parseCommandLine() Options {
-	data := flag.String("data", ".data", "data folder")
+	data := flag.String("data", "data", "data folder")
 	config := flag.String("config", "production-config.json", "json file with mastodon config")
 
 	flag.Usage = func() {
