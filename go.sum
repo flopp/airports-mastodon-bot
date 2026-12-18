@@ -76,6 +76,8 @@ github.com/golang/geo v0.0.0-20260302211937-87f5a40ea07a h1:7f/cr+n7Jtd7mzCLrx47
 github.com/golang/geo v0.0.0-20260302211937-87f5a40ea07a/go.mod h1:Mymr9kRGDc64JPr03TSZmuIBODZ3KyswLzm1xL0HFA8=
 github.com/golang/geo v0.0.0-20261211231113-b8a198b3c317 h1:HPyj9Z0Hp2Wt2jbBoaYEGIg5DSpimQmexDikkAHmMS8=
 github.com/golang/geo v0.0.0-20261211231113-b8a198b3c317/go.mod h1:bJozU6ZRa8d29WpXkTQZ42lWCOJ+SC3XA8sXnLqA5IU=
+github.com/golang/geo v0.0.0-20261218081236-70ef4d6e12e6 h1:2/jbwXLeCblp7TQCtELKLA7vphlR69Db88gIOSOgaF4=
+github.com/golang/geo v0.0.0-20261218081236-70ef4d6e12e6/go.mod h1:bJozU6ZRa8d29WpXkTQZ42lWCOJ+SC3XA8sXnLqA5IU=
 github.com/gorilla/websocket v1.5.1 h1:gmztn0JnHVt9JZquRuzLw3g4wouNVzKL15iLr/zn/QY=
 github.com/gorilla/websocket v1.5.1/go.mod h1:x3kM2JMyaluk02fnUJpQuwD2dCS5NDG2ZHL0uE0tcaY=
 github.com/gorilla/websocket v1.5.3 h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=
