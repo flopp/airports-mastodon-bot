@@ -7,7 +7,7 @@ require (
 	github.com/fogleman/gg v1.3.0
 	github.com/golang/geo v0.0.0-20261211231113-b8a198b3c317
 	github.com/mattn/go-mastodon v0.0.13
-	golang.org/x/exp v0.0.0-20261216152054-b7a3c825e62f
+	golang.org/x/exp v0.0.0-20261221221335-b60be12c2001
 )
 
 require (
